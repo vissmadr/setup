@@ -14,7 +14,7 @@ vim.api.nvim_create_autocmd({ "TermOpen", "BufWinEnter" }, {
 vim.api.nvim_create_autocmd("TextYankPost", {
   group = group,
   callback = function()
-    vim.hl.on_yank({ timeout = 200 })
+    vim.hl.hl_op({ timeout = 200 })
   end,
   desc = "Highlight yanked text",
 })

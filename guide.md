@@ -53,7 +53,7 @@ Use `c` to jump between projects. Run `v` for Neovim, `a` for Codex inside Neovi
 
 Choose `setup` in Codex's `/theme` picker to use the setup palette for code and diffs.
 
-Neovim installs plugins and parsers on first use. Mason installs language servers when you open a file. Run `:MasonInstall stylua` for Lua formatting. Update tools with `:Lazy update`, `:TSUpdate`, and `U` in `:Mason`.
+The config requires Neovim 0.13 or newer. Neovim installs plugins and parsers on first use. Mason installs language servers when you open a file. Run `:MasonInstall stylua` for Lua formatting. Update tools with `:Lazy update`, `:TSUpdate`, and `U` in `:Mason`.
 
 The Obsidian workspaces are `~/all/light/vault` and `~/all/light/arts/grappling`. Wrapping starts off. Spelling starts on in regular buffers.
 
@@ -95,6 +95,7 @@ See [Sway bindings](dotfiles/.config/sway/conf.d/bindings.conf) for the full lis
 
 ## Maintain the setup
 
+- Target the latest stable Neovim release. Use its current APIs and keep the minimum version in [init.lua](dotfiles/.config/nvim/init.lua) aligned with that release.
 - Keep Neovim focused on Markdown, Zig, and HTML/CSS/JavaScript/TypeScript without React. Follow current upstream plugin branches, keep `epwalsh/obsidian.nvim`, and leave the generated Lazy lockfile out of Git.
 - Keep custom Neovim bindings in [keymaps.lua](dotfiles/.config/nvim/lua/keymaps.lua) and have plugin specs refer to it. Preserve established shortcuts and the Kanagawa-inspired palette unless asked to change them.
 - Edit Neovim colors in [palette.lua](dotfiles/.config/nvim/lua/colors/palette.lua) and [theme.lua](dotfiles/.config/nvim/lua/colors/theme.lua). Update the ANSI colors in [Foot](dotfiles/.config/foot/foot.ini) and [Alacritty](dotfiles/.config/alacritty/alacritty.toml) together. Waybar and Yazi use their app configs.

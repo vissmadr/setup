@@ -13,7 +13,16 @@ return {
     config = function()
       vim.lsp.config("*", { capabilities = require("cmp_nvim_lsp").default_capabilities() })
       vim.lsp.config("ts_ls", { filetypes = { "javascript", "typescript" } })
-      vim.lsp.config("marksman", { filetypes = { "markdown" } })
+      vim.lsp.config("marksman", {
+        filetypes = { "markdown" },
+        root_dir = function(buf, on_dir)
+          -- Marksman tries to read Diffview's index snapshots from disk and exits.
+          if vim.startswith(vim.api.nvim_buf_get_name(buf), "diffview://") then
+            return
+          end
+          on_dir(vim.fs.root(buf, vim.lsp.config.marksman.root_markers))
+        end,
+      })
       vim.lsp.config("lua_ls", {
         on_init = function(client)
           local root = client.root_dir

@@ -124,13 +124,13 @@ M.obsidian_buffer = {
     action = function()
       return require("obsidian").util.gf_passthrough()
     end,
-    opts = { noremap = false, expr = true, buffer = true },
+    opts = { noremap = false, expr = true, buf = 0 },
   },
   ["<cr>"] = {
     action = function()
       return require("obsidian").util.gf_passthrough()
     end,
-    opts = { noremap = false, expr = true, buffer = true },
+    opts = { noremap = false, expr = true, buf = 0 },
   },
 }
 
@@ -139,7 +139,7 @@ function M.markdown()
   for key, display in pairs({ j = "gj", k = "gk" }) do
     vim.keymap.set({ "n", "x" }, key, function()
       return vim.v.count == 0 and display or key
-    end, { buffer = true, expr = true, desc = "Move by display line unless counted" })
+    end, { buf = 0, expr = true, desc = "Move by display line unless counted" })
   end
   vim.b.undo_ftplugin = (vim.b.undo_ftplugin or "")
     .. "\nsilent! nunmap <buffer> j\nsilent! nunmap <buffer> k"

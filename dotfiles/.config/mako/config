@@ -11,3 +11,6 @@ border-size=2
 # Keep genuinely critical alerts until explicitly dismissed.
 [urgency=critical]
 default-timeout=0
+
+[app-name=Codex summary=Codex body="Turn complete"]
+on-notify=exec pw-play --media-role=Notification /usr/share/sounds/freedesktop/stereo/complete.oga
